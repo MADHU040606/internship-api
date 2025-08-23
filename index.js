@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
@@ -10,7 +10,9 @@ let users = [
 ];
 
 // GET all users
-app.get("/users", (req, res) => {
+app.get('/', (req, res) => {
+  res.send('Internship API is live ✅ — try /users');
+});
   res.status(200).json(users)[
     {id: 1, name: "Madhu"},
     {id: 2, name: "Sree"}
@@ -48,4 +50,5 @@ app.delete('/users/:id', (req, res) => {
 
 app.listen(port, () => {
   console.log(`API is running at http://localhost:${port}`);
+
 });
